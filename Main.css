@@ -315,69 +315,22 @@ body {
     paint-order: stroke fill;
 }
 
-.level-row,
-.focus-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+.stat-row {
+    margin-bottom: 10px;
     font-size: 16px;
+    line-height: 1.6;
     letter-spacing: 0.5px;
     color: #e4e4e7;
     -webkit-text-stroke: 2px #000000;
     paint-order: stroke fill;
 }
 
+.stat-row:last-child {
+    margin-bottom: 0;
+}
+
 .highlight-green {
     color: #55ff55;
-}
-
-.xp-percent {
-    font-size: 14px;
-    color: #a1a1aa;
-}
-
-/* Segmented Minecraft-Style XP Bar */
-.xp-bar {
-    position: relative;
-    width: 100%;
-    height: 18px;
-    margin: 8px 0 16px;
-    background-color: #1f1f23;
-    border: 2px solid #000000;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.xp-bar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        to right,
-        transparent 0,
-        transparent calc(10% - 2px),
-        #000000 calc(10% - 2px),
-        #000000 10%
-    );
-    pointer-events: none;
-}
-
-@keyframes fillXP {
-    from {
-        width: 0%;
-    }
-    to {
-        width: 39%;
-    }
-}
-
-.xp-bar-fill {
-    height: 100%;
-    width: 39%;
-    background-color: #55ff55;
-    animation: fillXP 0.8s ease-out;
 }
 
 /* Two separate rectangles below Player Info */
