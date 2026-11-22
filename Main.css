@@ -360,14 +360,15 @@ body {
         width: 0%;
     }
     to {
-        width: 38%;
+        width: var(--xp-width, 0%);
     }
 }
 
 .xp-bar-fill {
     height: 100%;
-    width: 38%;
+    width: var(--xp-width, 0%);
     background-color: #55ff55;
+    transition: width 0.4s ease-out;
     animation: fillXP 0.8s ease-out;
 }
 
