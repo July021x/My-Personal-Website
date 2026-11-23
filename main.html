@@ -47,11 +47,11 @@
                 <h2>Player Info</h2>
 
                 <div class="level-row">
-                    <span>Level (Age): <span class="highlight-green" id="player-level">0</span></span>
-                    <span class="xp-percent" id="xp-percent">0%</span>
+                    <span>Level (Age): <span class="highlight-green">18</span></span>
+                    <span class="xp-percent">39%</span>
                 </div>
                 <div class="xp-bar" title="Progress to July 2">
-                    <div class="xp-bar-fill" id="xp-bar-fill"></div>
+                    <div class="xp-bar-fill"></div>
                 </div>
 
                 <div class="focus-row">
@@ -99,46 +99,77 @@
                 </ul>
             </div>
         </div>
+
+        <!-- Favorites Section with Pure CSS Sub-Pages -->
+        <div class="favorites-box" id="favorites">
+            <div class="box-header">
+                <img src="star.png" alt="Favorites" class="box-icon">
+                <h2>Favourite</h2>
+            </div>
+
+            <input type="radio" name="fav-page" id="fav-games" class="hidden-checkbox" checked>
+            <input type="radio" name="fav-page" id="fav-music" class="hidden-checkbox">
+            <input type="radio" name="fav-page" id="fav-food" class="hidden-checkbox">
+
+            <div class="fav-tabs">
+                <label for="fav-games" class="fav-tab-btn">Favourite Games</label>
+                <label for="fav-music" class="fav-tab-btn">Favourite Musics</label>
+                <label for="fav-food" class="fav-tab-btn">Favourite Foods/Drinks</label>
+            </div>
+
+            <div class="fav-pages">
+                <div class="fav-page page-games">
+                    <h3>Favourite Games</h3>
+                    <ul>
+                        <li>Minecraft</li>
+                        <li>Mobile Legends: Bang Bang</li>
+                        <li>Terraria</li>
+                        <li>Roblox</li>
+                        <li>ARK Survival Evolved</li>
+                        <li>Grand Theft Auto: San Andreas</li>
+                        <li>Grand Theft Auto IV</li>
+                        <li>Grand Theft Auto V</li>
+                    </ul>
+                </div>
+
+                <div class="fav-page page-music">
+                    <h3>Favourite Musics</h3>
+                    <ul>
+                        <li>Can't Falling in Love</li>
+                        <li>Ako ang Bagyo</li>
+                        <li>Beer</li>
+                        <li>On Bended Knee</li>
+                        <li>Merry Christmas Please Don't Call</li>
+                        <li>Tensionado</li>
+                        <li>Traitor</li>
+                        <li>That Should Me</li>
+                        <li>Until I Found You</li>
+                        <li>Soviet Connection</li>
+                        <li>Terraria Musics</li>
+                        <li>Minecraft Musics</li>
+                    </ul>
+                </div>
+
+                <div class="fav-page page-food">
+                    <h3>Favourite Foods/Drinks</h3>
+                    <ul>
+                        <li>Kaldereta</li>
+                        <li>Fried Chicken</li>
+                        <li>Porkchop</li>
+                        <li>Musubi</li>
+                        <li>Takoyaki Ham and Cheese</li>
+                        <li>Water</li>
+                        <li>Milk</li>
+                        <li>Burger</li>
+                        <li>Noodles</li>
+                        <li>Pancit Canton Chilimansi</li>
+                        <li>French Fries</li>
+                        <li>Spaghetti</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <script>
-        function updatePlayerStats() {
-            const birthYear = 2008;
-            const birthMonth = 6; // July (0-indexed: 0 = Jan, 6 = July)
-            const birthDay = 2;
-
-            const now = new Date();
-            const currentYear = now.getFullYear();
-
-            // Use UTC midnight to prevent Daylight Saving Time 1-hour shifts
-            const todayUTC = Date.UTC(currentYear, now.getMonth(), now.getDate());
-            const thisYearBirthdayUTC = Date.UTC(currentYear, birthMonth, birthDay);
-
-            let age = currentYear - birthYear;
-            let lastBirthdayUTC;
-            let nextBirthdayUTC;
-
-            if (todayUTC >= thisYearBirthdayUTC) {
-                lastBirthdayUTC = thisYearBirthdayUTC;
-                nextBirthdayUTC = Date.UTC(currentYear + 1, birthMonth, birthDay);
-            } else {
-                age -= 1;
-                lastBirthdayUTC = Date.UTC(currentYear - 1, birthMonth, birthDay);
-                nextBirthdayUTC = thisYearBirthdayUTC;
-            }
-
-            const totalYearMs = nextBirthdayUTC - lastBirthdayUTC;
-            const elapsedMs = todayUTC - lastBirthdayUTC;
-            const progressPercent = Math.floor((elapsedMs / totalYearMs) * 100);
-
-            document.getElementById('player-level').textContent = age;
-            document.getElementById('xp-percent').textContent = progressPercent + '%';
-            document.getElementById('xp-bar-fill').style.setProperty('--xp-width', progressPercent + '%');
-        }
-
-        updatePlayerStats();
-        setInterval(updatePlayerStats, 5000);
-    </script>
 
 </body>
 </html>

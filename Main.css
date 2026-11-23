@@ -60,13 +60,22 @@ body {
 #theme-toggle:checked ~ .main-container .pic-box,
 #theme-toggle:checked ~ .main-container .details-box,
 #theme-toggle:checked ~ .main-container .player-info-box,
-#theme-toggle:checked ~ .main-container .info-box {
+#theme-toggle:checked ~ .main-container .info-box,
+#theme-toggle:checked ~ .main-container .favorites-box {
     background-color: #2e2e32;
 }
 
 #theme-toggle:checked ~ .navbar .nav-btn,
-#theme-toggle:checked ~ .navbar .theme-toggle-btn {
+#theme-toggle:checked ~ .navbar .theme-toggle-btn,
+#theme-toggle:checked ~ .main-container .fav-tab-btn,
+#theme-toggle:checked ~ .main-container .fav-page {
     background-color: #1f1f23;
+}
+
+#theme-toggle:checked ~ .main-container #fav-games:checked ~ .fav-tabs label[for="fav-games"],
+#theme-toggle:checked ~ .main-container #fav-music:checked ~ .fav-tabs label[for="fav-music"],
+#theme-toggle:checked ~ .main-container #fav-food:checked ~ .fav-tabs label[for="fav-food"] {
+    background-color: #3b8526;
 }
 
 /* Sticky Top Navigation Bar */
@@ -360,15 +369,14 @@ body {
         width: 0%;
     }
     to {
-        width: var(--xp-width, 0%);
+        width: 39%;
     }
 }
 
 .xp-bar-fill {
     height: 100%;
-    width: var(--xp-width, 0%);
+    width: 39%;
     background-color: #55ff55;
-    transition: width 0.4s ease-out;
     animation: fillXP 0.8s ease-out;
 }
 
@@ -380,7 +388,8 @@ body {
     width: 100%;
 }
 
-.info-box {
+.info-box,
+.favorites-box {
     padding: 20px 24px;
     background-color: #555555;
     border: 2px solid #000000;
@@ -413,12 +422,14 @@ body {
     paint-order: stroke fill;
 }
 
-.info-box ul {
+.info-box ul,
+.fav-page ul {
     margin: 0;
     padding-left: 20px;
 }
 
-.info-box li {
+.info-box li,
+.fav-page li {
     margin-bottom: 8px;
     font-size: 15px;
     line-height: 1.6;
@@ -428,12 +439,89 @@ body {
     paint-order: stroke fill;
 }
 
-.info-box li:last-child {
+.info-box li:last-child,
+.fav-page li:last-child {
     margin-bottom: 0;
 }
 
+/* Favorites Sub-Page Tabs (Pure CSS) */
+.favorites-box {
+    width: 100%;
+}
+
+.fav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fav-tab-btn {
+    padding: 8px 14px;
+    background-color: #3f3f46;
+    color: #ffffff;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+    transition: transform 0.1s ease;
+}
+
+.fav-tab-btn:active {
+    transform: translateY(2px);
+}
+
+/* Highlight Active Tab Button */
+#fav-games:checked ~ .fav-tabs label[for="fav-games"],
+#fav-music:checked ~ .fav-tabs label[for="fav-music"],
+#fav-food:checked ~ .fav-tabs label[for="fav-food"] {
+    background-color: #3b8526;
+}
+
+/* Inner Sub-Page Panel */
+.fav-page {
+    display: none;
+    padding: 18px 20px;
+    background-color: #3f3f46;
+    border: 2px solid #000000;
+    border-radius: 6px;
+}
+
+.fav-page h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
+}
+
+/* 2-column grid for longer lists inside Favourite pages */
+.fav-page ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+}
+
+.fav-page li {
+    margin-bottom: 0;
+}
+
+#fav-games:checked ~ .fav-pages .page-games,
+#fav-music:checked ~ .fav-pages .page-music,
+#fav-food:checked ~ .fav-pages .page-food {
+    display: block;
+}
+
 @media (max-width: 600px) {
-    .info-row {
+    .info-row,
+    .fav-page ul {
         grid-template-columns: 1fr;
     }
 }
