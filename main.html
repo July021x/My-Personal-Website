@@ -9,15 +9,28 @@
 <body>
 
     <input type="checkbox" id="theme-toggle" class="hidden-checkbox">
+
+    <!-- Pure CSS Lightbox Controls -->
+    <input type="radio" name="lightbox" id="lb-close" class="hidden-checkbox" checked>
+    <input type="radio" name="lightbox" id="lb-mc" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-real" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-ciit" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-game" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-mlbb" class="hidden-checkbox">
+
     <div class="sky-bg"></div>
 
     <nav class="navbar">
         <div class="nav-links">
             <a href="#home" class="nav-btn">Home</a>
             <a href="#about" class="nav-btn">About</a>
+            <a href="#education" class="nav-btn">Education</a>
+            <a href="#values" class="nav-btn">Values</a>
+            <a href="#vision" class="nav-btn">Vision &amp; Mission</a>
+            <a href="#achievements" class="nav-btn">Achievements</a>
             <a href="#favorites" class="nav-btn">Favorites</a>
             <a href="#gallery" class="nav-btn">Gallery</a>
-            <a href="#contact" class="nav-btn">Contact</a>
+            <a href="#connect" class="nav-btn">Connect</a>
         </div>
 
         <label for="theme-toggle" class="theme-toggle-btn" title="Toggle Light / Dark Mode">
@@ -27,60 +40,94 @@
     </nav>
 
     <div class="main-container">
+        <!-- Home / Profile Header -->
         <div class="profile-section" id="home">
             <div class="pic-box">
-                <input type="checkbox" id="pic-toggle" class="hidden-checkbox">
-                <img src="JustineMC.png" alt="Justine Minecraft Avatar" class="profile-pic pic-mc">
-                <img src="Justine1x1.jpg" alt="Justine Photo" class="profile-pic pic-real">
-                <label for="pic-toggle" class="pic-toggle-btn" title="Switch Picture">
-                    <img src="Toggle.png" alt="Switch Picture">
-                </label>
+                <p class="tagline">Aspiring Game Developer, BSEMC — One life, one game— make every move COUNT and own your NAME</p>
+
+                <div class="pic-row">
+                    <input type="checkbox" id="pic-toggle" class="hidden-checkbox">
+                    <label for="lb-mc" class="pic-zoom-label pic-mc" title="Click to enlarge">
+                        <img src="JustineMC.png" alt="Justine Minecraft Avatar" class="profile-pic">
+                    </label>
+                    <label for="lb-real" class="pic-zoom-label pic-real" title="Click to enlarge">
+                        <img src="Justine1x1.jpg" alt="Justine Photo" class="profile-pic">
+                    </label>
+                    <label for="pic-toggle" class="pic-toggle-btn" title="Switch Picture">
+                        <img src="Toggle.png" alt="Switch Picture">
+                    </label>
+                </div>
             </div>
 
             <div class="details-box">
                 <h1>Justine M. Estavillo</h1>
-                <p>Student at <a href="https://www.ciit.edu.ph/" target="_blank" rel="noopener noreferrer">CIIT College of Innovation and Integrated Technology</a>.</p>
-                <p>Interested in game development, animation, technology, and gaming.</p>
+                <div class="sub-card">
+                    <p>Student at <a href="https://www.ciit.edu.ph/" target="_blank" rel="noopener noreferrer">CIIT College of Innovation and Integrated Technology</a>.</p>
+                    <p>Interested in game development, animation, technology, and gaming.</p>
+                </div>
             </div>
 
             <div class="player-info-box">
-                <h2>Player Info</h2>
-
-                <div class="stat-row">
-                    <span>Level (Age):</span>
-                    <span class="highlight-green">18</span>
+                <div class="box-header">
+                    <img src="info.png" alt="Player Info" class="box-icon">
+                    <h2>Player Info</h2>
                 </div>
+                <div class="sub-card">
+                    <div class="stat-row">
+                        <span>Level (Age):</span>
+                        <span>18</span>
+                    </div>
 
-                <div class="stat-row">
-                    <span>Location:</span>
-                    <span>Pasig</span>
-                </div>
+                    <div class="stat-row">
+                        <span>Location:</span>
+                        <span>Pasig</span>
+                    </div>
 
-                <div class="stat-row">
-                    <span>Course:</span>
-                    <span>Bachelor of Science in Entertainment and Multimedia Computing</span>
+                    <div class="stat-row">
+                        <span>Course:</span>
+                        <span>Bachelor of Science in Entertainment and Multimedia Computing</span>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>College:</span>
+                        <span>CIIT College of Innovation and Integrated Technology</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="info-row" id="about">
+        <!-- About Me -->
+        <section class="section-box" id="about">
+            <div class="box-header">
+                <img src="aboutme.png" alt="About Me" class="box-icon">
+                <h2>About Me</h2>
+            </div>
+            <div class="sub-card">
+                <p>Hi! I am an aspiring game developer who wants to bring my ideas to life. I love simplicity, so I enjoy making things that are clean, clear, and easy to enjoy. Outside of coding, I love doing random things like playing games, listening to music, singing, and hanging out with friends. Lastly, I value honesty and kindness in everything I do.</p>
+            </div>
+        </section>
+
+        <!-- What I Like & Weaknesses -->
+        <div class="info-row">
             <div class="info-box">
                 <div class="box-header">
                     <img src="Heart.png" alt="Likes" class="box-icon">
                     <h2>What I Like</h2>
                 </div>
-                <ul>
-                    <li>Listening to music</li>
-                    <li>Singing</li>
-                    <li>Playing games</li>
-                    <li>Keeping things simple</li>
-                    <li>Watching random videos</li>
-                    <li>Exploring</li>
-                    <li>Giving random ideas</li>
-                    <li>Spending time with friends</li>
-                    <li>Joking a lot</li>
-                    <li>My <a href="404 NOT FOUND.html">girlfriend</a></li>
-                </ul>
+                <div class="sub-card">
+                    <ul>
+                        <li>Listening to music</li>
+                        <li>Singing</li>
+                        <li>Playing games</li>
+                        <li>Keeping things simple</li>
+                        <li>Watching random videos</li>
+                        <li>Exploring</li>
+                        <li>Giving random ideas</li>
+                        <li>Spending time with friends</li>
+                        <li>Joking a lot</li>
+                        <li>My <a href="404 NOT FOUND.html">girlfriend</a></li>
+                    </ul>
+                </div>
             </div>
 
             <div class="info-box">
@@ -88,19 +135,123 @@
                     <img src="Weakness.png" alt="Weaknesses" class="box-icon">
                     <h2>Weaknesses</h2>
                 </div>
-                <ul>
-                    <li>Overthinking</li>
-                    <li>Staying up too late</li>
-                    <li>Public speaking</li>
-                    <li>Disorganized</li>
-                    <li>Procrastination</li>
-                    <li>Overwhelmed easily</li>
-                    <li>Sensitive</li>
-                    <li>Drawing</li>
-                    <li>Forget things easily</li>
-                </ul>
+                <div class="sub-card">
+                    <ul>
+                        <li>Overthinking</li>
+                        <li>Staying up too late</li>
+                        <li>Public speaking</li>
+                        <li>Disorganized</li>
+                        <li>Procrastination</li>
+                        <li>Overwhelmed easily</li>
+                        <li>Sensitive</li>
+                        <li>Drawing</li>
+                        <li>Forget things easily</li>
+                        <li>Distracted Easily</li>
+                    </ul>
+                </div>
             </div>
         </div>
+
+        <!-- Strengths -->
+        <section class="section-box" id="strengths">
+            <div class="box-header">
+                <img src="strength.png" alt="Strengths" class="box-icon">
+                <h2>Strengths</h2>
+            </div>
+            <div class="sub-card">
+                <ul>
+                    <li>Independent Learner</li>
+                    <li>Appreciation for Simplicity</li>
+                    <li>Honest and Kind</li>
+                    <li>Creative and Curious</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Educational Background -->
+        <section class="section-box" id="education">
+            <div class="box-header">
+                <img src="educ.png" alt="Educational Background" class="box-icon">
+                <h2>Educational Background</h2>
+            </div>
+
+            <div class="edu-list">
+                <div class="sub-card">
+                    <h3>CIIT College of Innovation and Integrated Technology (2026–Present)</h3>
+                    <p>Currently the best school I have been in, where I am continuing my journey in technology and game development.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Senior High School - Dee Hwa Liong Academy (2024–2026)</h3>
+                    <p>This is where I started to learn more about my interests, especially programming. It also taught me how to take care of my overall physical and mental health.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Junior High School - Santolan High School (2020–2024)</h3>
+                    <p>It improved everything that Santolan Elementary School taught me and helped me figure out what I am truly interested in.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Elementary - Santolan Elementary School (2014–2020)</h3>
+                    <p>It taught me how to do projects, work independently on my own, find what my interests are, and much more.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Kindergarten - Santolan Elementary School</h3>
+                    <p>Located in Santolan Elementary School, this stage taught me how to socialize and get along with other people.</p>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Pre-School</h3>
+                    <p>This is where it all started. It taught me the basics of learning and how to listen to teachers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values & Principles -->
+        <section class="section-box" id="values">
+            <div class="box-header">
+                <img src="values.png" alt="Values &amp; Principles" class="box-icon">
+                <h2>Values &amp; Principles</h2>
+            </div>
+            <div class="sub-card">
+                <ul>
+                    <li><span class="highlight-green">Honesty:</span> Being truthful in my words, actions, and work.</li>
+                    <li><span class="highlight-green">Kindness:</span> Treating everyone with patience, empathy, and respect.</li>
+                    <li><span class="highlight-green">Simplicity:</span> Keeping my ideas, designs, and life clear and not complicated.</li>
+                    <li><span class="highlight-green">Balance and Health:</span> Taking care of my physical and mental well-being while working toward my goals.</li>
+                    <li><span class="highlight-green">Continuous Growth:</span> Learning something new every day and improving step by step.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section class="section-box" id="vision">
+            <div class="box-header">
+                <img src="vision.png" alt="Vision &amp; Mission" class="box-icon">
+                <h2>Vision &amp; Mission</h2>
+            </div>
+            <div class="sub-card">
+                <p><span class="highlight-green">Vision:</span> To become a game developer who brings ideas to life and tells meaningful stories. I want to create games that show players the real consequences of their actions, even if a bad ending makes them dislike the game, so they can reflect on what they have done.</p>
+                <p><span class="highlight-green">Mission:</span> To keep learning and improving my programming and storytelling skills step by step, stay honest and kind in everything I do, and keep my work simple while turning my concepts into reality.</p>
+            </div>
+        </section>
+
+        <!-- Achievements & Milestones -->
+        <section class="section-box" id="achievements">
+            <div class="box-header">
+                <img src="achievements.png" alt="Achievements &amp; Milestones" class="box-icon">
+                <h2>Achievements &amp; Milestones</h2>
+            </div>
+            <div class="sub-card">
+                <ul>
+                    <li>Graduated With Honors and received a medal at Dee Hwa Liong Academy (2026)</li>
+                    <li>Enrolled at CIIT College of Arts and Technology to pursue game development (2026)</li>
+                    <li>Discovered programming and began building projects from scratch</li>
+                    <li>Created my first personal homepage using HTML and CSS</li>
+                </ul>
+            </div>
+        </section>
 
         <!-- Favorites Section with Pure CSS Sub-Pages -->
         <div class="favorites-box" id="favorites">
@@ -114,14 +265,26 @@
             <input type="radio" name="fav-page" id="fav-food" class="hidden-checkbox">
 
             <div class="fav-tabs">
-                <label for="fav-games" class="fav-tab-btn">Favourite Games</label>
-                <label for="fav-music" class="fav-tab-btn">Favourite Musics</label>
-                <label for="fav-food" class="fav-tab-btn">Favourite Foods/Drinks</label>
+                <label for="fav-games" class="fav-tab-btn">
+                    <img src="Game.png" alt="Games" class="tab-icon">
+                    <span>Favourite Games</span>
+                </label>
+                <label for="fav-music" class="fav-tab-btn">
+                    <img src="Music.png" alt="Music" class="tab-icon">
+                    <span>Favourite Musics</span>
+                </label>
+                <label for="fav-food" class="fav-tab-btn">
+                    <img src="Food.png" alt="Food" class="tab-icon">
+                    <span>Favourite Foods/Drinks</span>
+                </label>
             </div>
 
             <div class="fav-pages">
                 <div class="fav-page page-games">
-                    <h3>Favourite Games</h3>
+                    <div class="subpage-header">
+                        <img src="Game.png" alt="Games" class="subpage-icon">
+                        <h3>Favourite Games</h3>
+                    </div>
                     <ul>
                         <li>Minecraft</li>
                         <li>Mobile Legends: Bang Bang</li>
@@ -135,7 +298,10 @@
                 </div>
 
                 <div class="fav-page page-music">
-                    <h3>Favourite Musics</h3>
+                    <div class="subpage-header">
+                        <img src="Music.png" alt="Music" class="subpage-icon">
+                        <h3>Favourite Musics</h3>
+                    </div>
                     <ul>
                         <li>Can't Falling in Love</li>
                         <li>Ako ang Bagyo</li>
@@ -153,7 +319,10 @@
                 </div>
 
                 <div class="fav-page page-food">
-                    <h3>Favourite Foods/Drinks</h3>
+                    <div class="subpage-header">
+                        <img src="Food.png" alt="Food" class="subpage-icon">
+                        <h3>Favourite Foods/Drinks</h3>
+                    </div>
                     <ul>
                         <li>Kaldereta</li>
                         <li>Fried Chicken</li>
@@ -170,6 +339,105 @@
                     </ul>
                 </div>
             </div>
+        </div>
+
+        <!-- Gallery -->
+        <section class="section-box" id="gallery">
+            <div class="box-header">
+                <img src="gallery.png" alt="Gallery" class="box-icon">
+                <h2>Gallery</h2>
+            </div>
+
+            <div class="gallery-list">
+                <div class="sub-card gallery-item">
+                    <label for="lb-ciit" class="gallery-zoom-label" title="Click to enlarge">
+                        <img src="ciit.jpg" alt="Entering CIIT Dream School" class="gallery-img">
+                    </label>
+                    <div class="gallery-desc">
+                        <h3>Entering My Dream School</h3>
+                        <p>Entering CIIT College of Innovation and Integrated Technology to pursue my Bachelor of Science in Entertainment and Multimedia Computing. This milestone marks the official start of my journey toward turning my game development and animation ideas into reality.</p>
+                    </div>
+                </div>
+
+                <div class="sub-card gallery-item reverse">
+                    <label for="lb-game" class="gallery-zoom-label" title="Click to enlarge">
+                        <img src="firstgame.gif" alt="My First Mobile Game" class="gallery-img">
+                    </label>
+                    <div class="gallery-desc">
+                        <h3>My First Mobile Game</h3>
+                        <p>One of the first mobile games I built from scratch using only my phone. No laptop, no PC, just limited resources and my determination to make a game. Making this taught me how to be resourceful, keep my designs simple, and bring an idea to life with whatever tools I have.</p>
+                    </div>
+                </div>
+
+                <div class="sub-card gallery-item">
+                    <label for="lb-mlbb" class="gallery-zoom-label" title="Click to enlarge">
+                        <img src="mlbb.jpg" alt="MLBB Former Global Player" class="gallery-img">
+                    </label>
+                    <div class="gallery-desc">
+                        <h3>MLBB Former Global Player</h3>
+                        <p>Back in my prime before focusing on school, I reached Top 44 Global and Top 10 in the Philippines in MLBB. Competing at that level taught me discipline before I focused into studying and game development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect -->
+        <section class="section-box" id="connect">
+            <h2>Connect</h2>
+
+            <div class="sub-card">
+                <p class="connect-email">Email: <a href="mailto:justineestavillo4@gmail.com">justineestavillo4@gmail.com</a></p>
+
+                <form class="contact-form" action="mailto:justineestavillo4@gmail.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="sender-name">Your Name</label>
+                        <input type="text" id="sender-name" name="Name" class="form-input" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sender-email">Your Email</label>
+                        <input type="email" id="sender-email" name="Email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sender-message">Message</label>
+                        <textarea id="sender-message" name="Message" rows="4" class="form-input" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="send-btn">Send Message</button>
+                </form>
+
+                <div class="social-row">
+                    <a href="https://www.facebook.com/justine.estavillo.67" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook</a>
+                    <a href="https://www.instagram.com/toothless021x/?hl=en" target="_blank" rel="noopener noreferrer" class="social-btn">Instagram</a>
+                    <a href="https://www.tiktok.com/@toothless021x?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="social-btn">TikTok</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pure CSS Fullscreen Lightbox Overlay -->
+    <div class="lightbox-overlay">
+        <label for="lb-close" class="lightbox-backdrop" aria-label="Close image"></label>
+
+        <div class="lightbox-box">
+            <div class="lightbox-header">
+                <span class="lb-title lb-mc">Justine - Minecraft Avatar</span>
+                <span class="lb-title lb-real">Justine M. Estavillo</span>
+                <span class="lb-title lb-ciit">Entering My Dream School</span>
+                <span class="lb-title lb-game">My First Mobile Game</span>
+                <span class="lb-title lb-mlbb">MLBB Former Global Player</span>
+
+                <label for="lb-close" class="lb-back-btn" title="Back">
+                    <img src="back.png" alt="Back">
+                </label>
+            </div>
+
+            <img src="JustineMC.png" alt="Justine Minecraft Avatar" class="lightbox-img lb-mc">
+            <img src="Justine1x1.jpg" alt="Justine Photo" class="lightbox-img lb-real">
+            <img src="ciit.jpg" alt="Entering CIIT Dream School" class="lightbox-img lb-ciit">
+            <img src="firstgame.gif" alt="My First Mobile Game" class="lightbox-img lb-game">
+            <img src="mlbb.jpg" alt="MLBB Former Global Player" class="lightbox-img lb-mlbb">
         </div>
     </div>
 
