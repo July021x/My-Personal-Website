@@ -30,21 +30,8 @@ body {
     color: #e4e4e7;
 }
 
-h1, h2, h3, button {
-    font-weight: normal;
-}
-
 .hidden-checkbox {
     display: none;
-}
-
-.theme-toggle-btn img,
-.pic-toggle-btn img,
-.box-icon,
-.tab-icon,
-.subpage-icon,
-.lb-back-btn img {
-    image-rendering: pixelated;
 }
 
 /* Fullscreen Sky Background (Day + Preloaded Night Layer) */
@@ -61,6 +48,7 @@ h1, h2, h3, button {
     inset: 0;
     background: #05070d url('MinecraftNightSky.jpg') center / cover no-repeat;
     opacity: 0;
+    will-change: opacity;
 }
 
 /* Pure CSS Dark Mode Switch */
@@ -71,8 +59,10 @@ h1, h2, h3, button {
 #theme-toggle:checked ~ .navbar,
 #theme-toggle:checked ~ .main-container .pic-box,
 #theme-toggle:checked ~ .main-container .details-box,
+#theme-toggle:checked ~ .main-container .player-info-box,
 #theme-toggle:checked ~ .main-container .info-box,
 #theme-toggle:checked ~ .main-container .section-box,
+#theme-toggle:checked ~ .main-container .favorites-box,
 #theme-toggle:checked ~ .lightbox-overlay .lightbox-box {
     background-color: #2e2e32;
 }
@@ -113,6 +103,7 @@ h1, h2, h3, button {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
+    box-shadow: none;
 }
 
 .nav-links {
@@ -127,7 +118,9 @@ h1, h2, h3, button {
     color: #ffffff;
     border: 2px solid #000000;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: normal;
     letter-spacing: 0.5px;
     text-decoration: none;
     -webkit-text-stroke: 2px #000000;
@@ -153,6 +146,7 @@ h1, h2, h3, button {
     width: 24px;
     height: 24px;
     object-fit: contain;
+    image-rendering: pixelated;
 }
 
 .icon-sun {
@@ -190,6 +184,7 @@ h1, h2, h3, button {
 /* Prevents sticky navbar from covering section headers when clicking links */
 #home,
 #about,
+#strengths,
 #education,
 #values,
 #vision,
@@ -217,6 +212,7 @@ h1, h2, h3, button {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
+    box-shadow: none;
 }
 
 .pic-box .tagline {
@@ -250,6 +246,7 @@ h1, h2, h3, button {
 .profile-pic {
     width: 280px;
     height: 280px;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     background-color: #555555;
     border: 2px solid #000000;
@@ -286,6 +283,7 @@ h1, h2, h3, button {
     width: 40px;
     height: auto;
     display: block;
+    image-rendering: pixelated;
 }
 
 .pic-toggle-btn:hover {
@@ -302,12 +300,14 @@ h1, h2, h3, button {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
+    box-shadow: none;
     text-align: center;
 }
 
 .details-box h1 {
     margin: 0 0 14px;
     font-size: 24px;
+    font-weight: normal;
     letter-spacing: 1px;
     color: #ffffff;
     -webkit-text-stroke: 3px #000000;
@@ -347,6 +347,27 @@ h1, h2, h3, button {
     color: #55ff55;
 }
 
+/* Player Info Box below Details */
+.player-info-box {
+    width: 100%;
+    padding: 20px 24px;
+    background-color: #555555;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.player-info-box h2,
+.section-box h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    -webkit-text-stroke: 2.5px #000000;
+    paint-order: stroke fill;
+}
+
 .stat-row {
     margin-bottom: 10px;
     font-size: 16px;
@@ -379,12 +400,14 @@ h1, h2, h3, button {
 }
 
 .info-box,
-.section-box {
+.section-box,
+.favorites-box {
     width: 100%;
     padding: 20px 24px;
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
+    box-shadow: none;
 }
 
 .box-header {
@@ -399,11 +422,13 @@ h1, h2, h3, button {
     height: 28px;
     object-fit: contain;
     flex-shrink: 0;
+    image-rendering: pixelated;
 }
 
 .box-header h2 {
     margin: 0;
     font-size: 20px;
+    font-weight: normal;
     letter-spacing: 0.5px;
     color: #ffffff;
     -webkit-text-stroke: 2.5px #000000;
@@ -420,6 +445,7 @@ h1, h2, h3, button {
 .info-box li,
 .section-box li,
 .fav-page li {
+    margin-bottom: 8px;
     font-size: 15px;
     line-height: 1.6;
     letter-spacing: 0.5px;
@@ -428,13 +454,9 @@ h1, h2, h3, button {
     paint-order: stroke fill;
 }
 
-.info-box li,
-.section-box li {
-    margin-bottom: 8px;
-}
-
 .info-box li:last-child,
-.section-box li:last-child {
+.section-box li:last-child,
+.fav-page li:last-child {
     margin-bottom: 0;
 }
 
@@ -456,6 +478,7 @@ h1, h2, h3, button {
 .sub-card h3 {
     margin: 0 0 8px;
     font-size: 16px;
+    font-weight: normal;
     line-height: 1.5;
     letter-spacing: 0.5px;
     color: #55ff55;
@@ -511,6 +534,10 @@ h1, h2, h3, button {
 }
 
 /* Favorites Sub-Page Tabs (Pure CSS) */
+.favorites-box {
+    width: 100%;
+}
+
 .fav-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -527,7 +554,9 @@ h1, h2, h3, button {
     color: #ffffff;
     border: 2px solid #000000;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 14px;
+    font-weight: normal;
     letter-spacing: 0.5px;
     cursor: pointer;
     -webkit-text-stroke: 2px #000000;
@@ -544,6 +573,7 @@ h1, h2, h3, button {
     height: 18px;
     object-fit: contain;
     flex-shrink: 0;
+    image-rendering: pixelated;
 }
 
 /* Highlight Active Tab Button */
@@ -574,11 +604,13 @@ h1, h2, h3, button {
     height: 22px;
     object-fit: contain;
     flex-shrink: 0;
+    image-rendering: pixelated;
 }
 
 .fav-page h3 {
     margin: 0;
     font-size: 17px;
+    font-weight: normal;
     letter-spacing: 0.5px;
     color: #ffffff;
     -webkit-text-stroke: 2px #000000;
@@ -590,6 +622,10 @@ h1, h2, h3, button {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px 24px;
+}
+
+.fav-page li {
+    margin-bottom: 0;
 }
 
 #fav-games:checked ~ .fav-pages .page-games,
@@ -654,6 +690,7 @@ h1, h2, h3, button {
     border-radius: 6px;
     font-family: inherit;
     font-size: 14px;
+    font-weight: normal;
     letter-spacing: 0.5px;
     cursor: pointer;
     -webkit-text-stroke: 2px #000000;
@@ -772,6 +809,7 @@ h1, h2, h3, button {
     width: 22px;
     height: 22px;
     object-fit: contain;
+    image-rendering: pixelated;
 }
 
 .lb-back-btn:hover {
@@ -784,6 +822,8 @@ h1, h2, h3, button {
 
 .lightbox-img {
     display: none;
+    width: auto;
+    height: auto;
     max-width: 100%;
     max-height: calc(90vh - 82px);
     object-fit: contain;
