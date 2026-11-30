@@ -63,6 +63,7 @@ body {
 #theme-toggle:checked ~ .main-container .info-box,
 #theme-toggle:checked ~ .main-container .section-box,
 #theme-toggle:checked ~ .main-container .favorites-box,
+#theme-toggle:checked ~ .main-container .social-btn,
 #theme-toggle:checked ~ .lightbox-overlay .lightbox-box {
     background-color: #2e2e32;
 }
@@ -72,7 +73,6 @@ body {
 #theme-toggle:checked ~ .main-container .sub-card,
 #theme-toggle:checked ~ .main-container .fav-tab-btn,
 #theme-toggle:checked ~ .main-container .fav-page,
-#theme-toggle:checked ~ .main-container .social-btn,
 #theme-toggle:checked ~ .lightbox-overlay .lb-back-btn {
     background-color: #1f1f23;
 }
@@ -88,7 +88,7 @@ body {
     background-color: #3b8526;
 }
 
-/* Sticky Top Navigation Bar */
+/* Sticky Top Navigation Bar (Single Row, Horizontally Scrollable) */
 .navbar {
     position: sticky;
     top: 24px;
@@ -96,23 +96,33 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 12px;
     width: 100%;
     padding: 12px 16px;
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
-    box-shadow: none;
 }
 
 .nav-links {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+    display: none;
 }
 
 .nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 8px 14px;
     background-color: #3f3f46;
     color: #ffffff;
@@ -133,6 +143,7 @@ body {
 }
 
 .theme-toggle-btn {
+    flex-shrink: 0;
     padding: 6px;
     background-color: #3f3f46;
     border: 2px solid #000000;
@@ -208,11 +219,11 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 14px;
+    max-width: 100%;
     padding: 20px;
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
-    box-shadow: none;
 }
 
 .pic-box .tagline {
@@ -300,7 +311,6 @@ body {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
-    box-shadow: none;
     text-align: center;
 }
 
@@ -354,7 +364,6 @@ body {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
-    box-shadow: none;
 }
 
 .player-info-box h2,
@@ -407,7 +416,6 @@ body {
     background-color: #555555;
     border: 2px solid #000000;
     border-radius: 8px;
-    box-shadow: none;
 }
 
 .box-header {
@@ -637,6 +645,7 @@ body {
 /* Connect Form & Social Row */
 .connect-email {
     margin-bottom: 14px;
+    overflow-wrap: anywhere;
 }
 
 .contact-form {
@@ -850,6 +859,53 @@ body {
 }
 
 @media (max-width: 600px) {
+    body {
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .navbar {
+        top: 12px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    #home,
+    #about,
+    #strengths,
+    #education,
+    #values,
+    #vision,
+    #achievements,
+    #favorites,
+    #gallery,
+    #connect {
+        scroll-margin-top: 72px;
+    }
+
+    .pic-box,
+    .details-box,
+    .player-info-box,
+    .info-box,
+    .section-box,
+    .favorites-box {
+        padding: 16px;
+    }
+
+    .sub-card {
+        padding: 14px;
+    }
+
+    .profile-pic {
+        width: 210px;
+        height: 210px;
+    }
+
     .info-row,
     .fav-page ul {
         grid-template-columns: 1fr;
