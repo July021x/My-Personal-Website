@@ -17,6 +17,9 @@
     <input type="radio" name="lightbox" id="lb-ciit" class="hidden-checkbox">
     <input type="radio" name="lightbox" id="lb-game" class="hidden-checkbox">
     <input type="radio" name="lightbox" id="lb-mlbb" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-ir001" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-cs001" class="hidden-checkbox">
+    <input type="radio" name="lightbox" id="lb-ntp001" class="hidden-checkbox">
 
     <div class="sky-bg"></div>
 
@@ -175,7 +178,7 @@
                 <h2>Educational Background</h2>
             </div>
 
-            <div class="edu-list">
+            <div class="card-list">
                 <div class="sub-card">
                     <h3>CIIT College of Innovation and Integrated Technology (2026–Present)</h3>
                     <p>Currently the best school I have been in, where I am continuing my journey in technology and game development.</p>
@@ -254,7 +257,7 @@
         </section>
 
         <!-- Favorites Section with Pure CSS Sub-Pages -->
-        <div class="favorites-box" id="favorites">
+        <section class="section-box" id="favorites">
             <div class="box-header">
                 <img src="star.png" alt="Favorites" class="box-icon">
                 <h2>Favourite</h2>
@@ -264,16 +267,16 @@
             <input type="radio" name="fav-page" id="fav-music" class="hidden-checkbox">
             <input type="radio" name="fav-page" id="fav-food" class="hidden-checkbox">
 
-            <div class="fav-tabs">
-                <label for="fav-games" class="fav-tab-btn">
+            <div class="tab-bar">
+                <label for="fav-games" class="tab-btn">
                     <img src="game.png" alt="Games" class="tab-icon">
                     <span>Favourite Games</span>
                 </label>
-                <label for="fav-music" class="fav-tab-btn">
+                <label for="fav-music" class="tab-btn">
                     <img src="music.png" alt="Music" class="tab-icon">
                     <span>Favourite Musics</span>
                 </label>
-                <label for="fav-food" class="fav-tab-btn">
+                <label for="fav-food" class="tab-btn">
                     <img src="food.png" alt="Food" class="tab-icon">
                     <span>Favourite Foods/Drinks</span>
                 </label>
@@ -339,43 +342,97 @@
                     </ul>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Gallery -->
+        <!-- Gallery with Pure CSS Tabs -->
         <section class="section-box" id="gallery">
             <div class="box-header">
                 <img src="gallery.png" alt="Gallery" class="box-icon">
                 <h2>Gallery</h2>
             </div>
 
-            <div class="gallery-list">
-                <div class="sub-card gallery-item">
-                    <label for="lb-ciit" class="gallery-zoom-label" title="Click to enlarge">
-                        <img src="ciit.jpg" alt="Entering CIIT Dream School" class="gallery-img">
-                    </label>
-                    <div class="gallery-desc">
-                        <h3>Entering My Dream School</h3>
-                        <p>Entering CIIT College of Innovation and Integrated Technology to pursue my Bachelor of Science in Entertainment and Multimedia Computing. This milestone marks the official start of my journey toward turning my game development and animation ideas into reality.</p>
+            <input type="radio" name="gallery-tab" id="gal-personal" class="hidden-checkbox" checked>
+            <input type="radio" name="gallery-tab" id="gal-school" class="hidden-checkbox">
+
+            <div class="tab-bar">
+                <label for="gal-personal" class="tab-btn">
+                    <img src="Toggle.png" alt="Personal" class="tab-icon">
+                    <span>Personal</span>
+                </label>
+                <label for="gal-school" class="tab-btn">
+                    <img src="educ.png" alt="School-Related" class="tab-icon">
+                    <span>School-Related</span>
+                </label>
+            </div>
+
+            <div class="gallery-pages">
+                <!-- Personal Tab -->
+                <div class="gallery-page page-personal">
+                    <div class="card-list">
+                        <div class="sub-card gallery-item">
+                            <label for="lb-ciit" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="ciit.jpg" alt="Entering CIIT Dream School" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>Entering My Dream School</h3>
+                                <p>Entering CIIT College of Innovation and Integrated Technology to pursue my Bachelor of Science in Entertainment and Multimedia Computing. This milestone marks the official start of my journey toward turning my game development and animation ideas into reality.</p>
+                            </div>
+                        </div>
+
+                        <div class="sub-card gallery-item reverse">
+                            <label for="lb-game" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="firstgame.gif" alt="My First Mobile Game" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>My First Mobile Game</h3>
+                                <p>One of the first mobile games I built from scratch using only my phone. No laptop, no PC, just limited resources and my determination to make a game. Making this taught me how to be resourceful, keep my designs simple, and bring an idea to life with whatever tools I have.</p>
+                            </div>
+                        </div>
+
+                        <div class="sub-card gallery-item">
+                            <label for="lb-mlbb" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="mlbb.jpg" alt="MLBB Former Global Player" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>MLBB Former Global Player</h3>
+                                <p>Back in my prime before focusing on school, I reached Top 44 Global and Top 10 in the Philippines in MLBB. Competing at that level taught me discipline before I focused into studying and game development.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="sub-card gallery-item reverse">
-                    <label for="lb-game" class="gallery-zoom-label" title="Click to enlarge">
-                        <img src="firstgame.gif" alt="My First Mobile Game" class="gallery-img">
-                    </label>
-                    <div class="gallery-desc">
-                        <h3>My First Mobile Game</h3>
-                        <p>One of the first mobile games I built from scratch using only my phone. No laptop, no PC, just limited resources and my determination to make a game. Making this taught me how to be resourceful, keep my designs simple, and bring an idea to life with whatever tools I have.</p>
-                    </div>
-                </div>
+                <!-- School-Related Tab -->
+                <div class="gallery-page page-school">
+                    <div class="card-list">
+                        <div class="sub-card gallery-item reverse">
+                            <label for="lb-ir001" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="IR001.png" alt="Self Development and Goal Setting" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>Self Development and Goal Setting</h3>
+                                <p>For this activity, I created my own personal brand to showcase my identity, strengths, and core values. Because I am a BSEMC student, I created a game-themed brand identity with its own slogan, colors, and symbols that serves as the official look of my self-development portfolio.</p>
+                            </div>
+                        </div>
 
-                <div class="sub-card gallery-item">
-                    <label for="lb-mlbb" class="gallery-zoom-label" title="Click to enlarge">
-                        <img src="mlbb.jpg" alt="MLBB Former Global Player" class="gallery-img">
-                    </label>
-                    <div class="gallery-desc">
-                        <h3>MLBB Former Global Player</h3>
-                        <p>Back in my prime before focusing on school, I reached Top 44 Global and Top 10 in the Philippines in MLBB. Competing at that level taught me discipline before I focused into studying and game development.</p>
+                        <div class="sub-card gallery-item">
+                            <label for="lb-cs001" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="CS001.gif" alt="Introduction to Computing and Web Design" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>Introduction to Computing and Web Design</h3>
+                                <p>Continuing my game theme, I designed and coded this personal website from scratch using HTML and CSS with the help of AI. It combines my love for simple, clean layouts with interactive, game-inspired features.</p>
+                            </div>
+                        </div>
+
+                        <div class="sub-card gallery-item reverse">
+                            <label for="lb-ntp001" class="gallery-zoom-label" title="Click to enlarge">
+                                <img src="NTP001.png" alt="Civic Welfare" class="gallery-img">
+                            </label>
+                            <div class="gallery-desc">
+                                <h3>Civic Welfare</h3>
+                                <p>For this digital storyboard, I showed what can happen when people ignore the dangers of littering. An innocent animal eats scattered garbage, mutates into a monster, and goes on a rampage that harms people, nature, and cities. It serves as a creative reminder to always throw waste properly in trash cans.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -430,6 +487,9 @@
                 <span class="lb-title lb-ciit">Entering My Dream School</span>
                 <span class="lb-title lb-game">My First Mobile Game</span>
                 <span class="lb-title lb-mlbb">MLBB Former Global Player</span>
+                <span class="lb-title lb-ir001">Self Development and Goal Setting</span>
+                <span class="lb-title lb-cs001">Introduction to Computing and Web Design</span>
+                <span class="lb-title lb-ntp001">Civic Welfare</span>
 
                 <label for="lb-close" class="lb-back-btn" title="Back">
                     <img src="back.png" alt="Back">
@@ -441,6 +501,9 @@
             <img src="ciit.jpg" alt="Entering CIIT Dream School" class="lightbox-img lb-ciit">
             <img src="firstgame.gif" alt="My First Mobile Game" class="lightbox-img lb-game">
             <img src="mlbb.jpg" alt="MLBB Former Global Player" class="lightbox-img lb-mlbb">
+            <img src="IR001.png" alt="Self Development and Goal Setting" class="lightbox-img lb-ir001">
+            <img src="CS001.gif" alt="Introduction to Computing and Web Design" class="lightbox-img lb-cs001">
+            <img src="NTP001.png" alt="Civic Welfare" class="lightbox-img lb-ntp001">
         </div>
     </div>
 

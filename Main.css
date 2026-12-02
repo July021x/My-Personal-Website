@@ -7,6 +7,14 @@
     font-display: swap;
 }
 
+:root {
+    --bg-box: #555555;
+    --bg-card: #3f3f46;
+    --bg-input: #27272a;
+    --accent-green: #55ff55;
+    --btn-green: #3b8526;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -28,6 +36,8 @@ body {
     padding: 24px;
     font-family: 'Minecraft', sans-serif;
     color: #e4e4e7;
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
 }
 
 .hidden-checkbox {
@@ -57,38 +67,34 @@ body {
 }
 
 #theme-toggle:checked ~ .navbar,
-#theme-toggle:checked ~ .main-container .pic-box,
-#theme-toggle:checked ~ .main-container .details-box,
-#theme-toggle:checked ~ .main-container .player-info-box,
-#theme-toggle:checked ~ .main-container .info-box,
-#theme-toggle:checked ~ .main-container .section-box,
-#theme-toggle:checked ~ .main-container .favorites-box,
-#theme-toggle:checked ~ .main-container .social-btn,
-#theme-toggle:checked ~ .lightbox-overlay .lightbox-box {
-    background-color: #2e2e32;
+#theme-toggle:checked ~ .main-container,
+#theme-toggle:checked ~ .lightbox-overlay {
+    --bg-box: #2e2e32;
+    --bg-card: #1f1f23;
+    --bg-input: #141417;
 }
 
-#theme-toggle:checked ~ .navbar .nav-btn,
-#theme-toggle:checked ~ .navbar .theme-toggle-btn,
-#theme-toggle:checked ~ .main-container .sub-card,
-#theme-toggle:checked ~ .main-container .fav-tab-btn,
-#theme-toggle:checked ~ .main-container .fav-page,
-#theme-toggle:checked ~ .lightbox-overlay .lb-back-btn {
-    background-color: #1f1f23;
+/* Shared Outer Panel Styling */
+.navbar,
+.pic-box,
+.details-box,
+.player-info-box,
+.info-box,
+.section-box,
+.lightbox-box {
+    background-color: var(--bg-box);
+    border: 2px solid #000000;
+    border-radius: 8px;
 }
 
-#theme-toggle:checked ~ .main-container .form-input {
-    background-color: #141417;
+.player-info-box,
+.info-box,
+.section-box {
+    width: 100%;
+    padding: 20px 24px;
 }
 
-#theme-toggle:checked ~ .main-container #fav-games:checked ~ .fav-tabs label[for="fav-games"],
-#theme-toggle:checked ~ .main-container #fav-music:checked ~ .fav-tabs label[for="fav-music"],
-#theme-toggle:checked ~ .main-container #fav-food:checked ~ .fav-tabs label[for="fav-food"],
-#theme-toggle:checked ~ .main-container .social-btn:hover {
-    background-color: #3b8526;
-}
-
-/* Sticky Top Navigation Bar (Single Row, Horizontally Scrollable) */
+/* Sticky Top Navigation Bar */
 .navbar {
     position: sticky;
     top: 24px;
@@ -96,13 +102,9 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: nowrap;
     gap: 12px;
     width: 100%;
     padding: 12px 16px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
 }
 
 .nav-links {
@@ -120,67 +122,81 @@ body {
     display: none;
 }
 
-.nav-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 8px 14px;
-    background-color: #3f3f46;
-    color: #ffffff;
+.nav-btn,
+.theme-toggle-btn,
+.sub-card,
+.tab-btn,
+.fav-page,
+.lb-back-btn {
+    background-color: var(--bg-card);
     border: 2px solid #000000;
     border-radius: 6px;
+}
+
+.nav-btn,
+.tab-btn {
+    padding: 8px 14px;
+    color: #ffffff;
     font-family: inherit;
     font-size: 14px;
     font-weight: normal;
     letter-spacing: 0.5px;
     text-decoration: none;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
-    transition: transform 0.1s ease;
 }
 
-.nav-btn:active {
-    transform: translateY(2px);
+.nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .theme-toggle-btn {
     flex-shrink: 0;
     padding: 6px;
-    background-color: #3f3f46;
-    border: 2px solid #000000;
-    border-radius: 6px;
     cursor: pointer;
     line-height: 0;
-    transition: transform 0.1s ease;
+}
+
+.theme-toggle-btn img,
+.lb-back-btn img {
+    object-fit: contain;
+    image-rendering: pixelated;
 }
 
 .theme-toggle-btn img {
     width: 24px;
     height: 24px;
-    object-fit: contain;
-    image-rendering: pixelated;
 }
 
-.icon-sun {
-    display: block;
+.icon-sun { display: block; }
+.icon-moon { display: none; }
+
+#theme-toggle:checked ~ .navbar .icon-sun { display: none; }
+#theme-toggle:checked ~ .navbar .icon-moon { display: block; }
+
+/* Shared Button Press & Hover Feedback */
+.nav-btn,
+.tab-btn,
+.theme-toggle-btn,
+.pic-toggle-btn,
+.send-btn,
+.social-btn,
+.lb-back-btn {
+    transition: transform 0.1s ease, background-color 0.1s ease;
 }
 
-.icon-moon {
-    display: none;
-}
-
-#theme-toggle:checked ~ .navbar .icon-sun {
-    display: none;
-}
-
-#theme-toggle:checked ~ .navbar .icon-moon {
-    display: block;
-}
-
-.theme-toggle-btn:hover {
+.theme-toggle-btn:hover,
+.pic-toggle-btn:hover,
+.lb-back-btn:hover {
     transform: scale(1.06);
 }
 
-.theme-toggle-btn:active {
+.nav-btn:active,
+.tab-btn:active,
+.theme-toggle-btn:active,
+.pic-toggle-btn:active,
+.send-btn:active,
+.social-btn:active,
+.lb-back-btn:active {
     transform: translateY(2px);
 }
 
@@ -192,20 +208,24 @@ body {
     max-width: 700px;
 }
 
-/* Prevents sticky navbar from covering section headers when clicking links */
-#home,
-#about,
-#strengths,
-#education,
-#values,
-#vision,
-#achievements,
-#favorites,
-#gallery,
-#connect {
+.main-container [id] {
     scroll-margin-top: 96px;
 }
 
+.main-container a {
+    color: var(--accent-green);
+    text-decoration: none;
+}
+
+.main-container a:hover {
+    text-decoration: underline;
+}
+
+.highlight-green {
+    color: var(--accent-green);
+}
+
+/* Home / Profile Section */
 .profile-section {
     display: flex;
     flex-direction: column;
@@ -221,9 +241,6 @@ body {
     gap: 14px;
     max-width: 100%;
     padding: 20px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
 }
 
 .pic-box .tagline {
@@ -233,9 +250,7 @@ body {
     line-height: 1.5;
     letter-spacing: 0.5px;
     text-align: center;
-    color: #55ff55;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
+    color: var(--accent-green);
 }
 
 .pic-row {
@@ -244,42 +259,31 @@ body {
     gap: 10px;
 }
 
-.pic-zoom-label {
+.pic-zoom-label,
+.gallery-zoom-label {
     cursor: pointer;
     line-height: 0;
     transition: transform 0.1s ease;
 }
 
-.pic-zoom-label:hover {
-    transform: scale(1.02);
-}
+.pic-zoom-label:hover { transform: scale(1.02); }
+.gallery-zoom-label:hover { transform: scale(1.03); }
 
 .profile-pic {
     width: 280px;
     height: 280px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    background-color: #555555;
+    background-color: var(--bg-box);
     border: 2px solid #000000;
     border-radius: 6px;
 }
 
 /* Pure CSS Picture Toggle */
-.pic-mc {
-    display: block;
-}
-
-.pic-real {
-    display: none;
-}
-
-#pic-toggle:checked ~ .pic-mc {
-    display: none;
-}
-
-#pic-toggle:checked ~ .pic-real {
-    display: block;
-}
+.pic-mc { display: block; }
+.pic-real { display: none; }
+#pic-toggle:checked ~ .pic-mc { display: none; }
+#pic-toggle:checked ~ .pic-real { display: block; }
 
 .pic-toggle-btn {
     padding: 0;
@@ -287,7 +291,6 @@ body {
     border: 2px solid #000000;
     cursor: pointer;
     line-height: 0;
-    transition: transform 0.1s ease;
 }
 
 .pic-toggle-btn img {
@@ -297,20 +300,9 @@ body {
     image-rendering: pixelated;
 }
 
-.pic-toggle-btn:hover {
-    transform: scale(1.06);
-}
-
-.pic-toggle-btn:active {
-    transform: translateY(2px);
-}
-
 .details-box {
     width: 100%;
     padding: 24px 28px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
     text-align: center;
 }
 
@@ -321,7 +313,6 @@ body {
     letter-spacing: 1px;
     color: #ffffff;
     -webkit-text-stroke: 3px #000000;
-    paint-order: stroke fill;
 }
 
 .details-box p,
@@ -330,51 +321,14 @@ body {
     font-size: 16px;
     line-height: 1.7;
     letter-spacing: 0.5px;
-    color: #e4e4e7;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
 }
 
 .details-box p:last-child,
-.section-box p:last-child {
+.section-box p:last-child,
+.stat-row:last-child,
+.info-box li:last-child,
+.section-box li:last-child {
     margin-bottom: 0;
-}
-
-.details-box a,
-.info-box a,
-.section-box a {
-    color: #55ff55;
-    text-decoration: none;
-}
-
-.details-box a:hover,
-.info-box a:hover,
-.section-box a:hover {
-    text-decoration: underline;
-}
-
-.highlight-green {
-    color: #55ff55;
-}
-
-/* Player Info Box below Details */
-.player-info-box {
-    width: 100%;
-    padding: 20px 24px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
-}
-
-.player-info-box h2,
-.section-box h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
-    font-weight: normal;
-    letter-spacing: 0.5px;
-    color: #ffffff;
-    -webkit-text-stroke: 2.5px #000000;
-    paint-order: stroke fill;
 }
 
 .stat-row {
@@ -382,16 +336,9 @@ body {
     font-size: 16px;
     line-height: 1.6;
     letter-spacing: 0.5px;
-    color: #e4e4e7;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
 }
 
-.stat-row:last-child {
-    margin-bottom: 0;
-}
-
-/* Two separate rectangles for Likes & Weaknesses */
+/* Two-Column Likes & Weaknesses */
 .info-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -406,16 +353,6 @@ body {
 
 .info-box .sub-card {
     flex: 1;
-}
-
-.info-box,
-.section-box,
-.favorites-box {
-    width: 100%;
-    padding: 20px 24px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
 }
 
 .box-header {
@@ -440,7 +377,6 @@ body {
     letter-spacing: 0.5px;
     color: #ffffff;
     -webkit-text-stroke: 2.5px #000000;
-    paint-order: stroke fill;
 }
 
 .info-box ul,
@@ -457,20 +393,10 @@ body {
     font-size: 15px;
     line-height: 1.6;
     letter-spacing: 0.5px;
-    color: #e4e4e7;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
 }
 
-.info-box li:last-child,
-.section-box li:last-child,
-.fav-page li:last-child {
-    margin-bottom: 0;
-}
-
-/* Inner Dark Boxes for All Sections */
-.edu-list,
-.gallery-list {
+/* Inner Sub-Cards */
+.card-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -478,9 +404,6 @@ body {
 
 .sub-card {
     padding: 16px 18px;
-    background-color: #3f3f46;
-    border: 2px solid #000000;
-    border-radius: 6px;
 }
 
 .sub-card h3 {
@@ -489,91 +412,27 @@ body {
     font-weight: normal;
     line-height: 1.5;
     letter-spacing: 0.5px;
-    color: #55ff55;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
+    color: var(--accent-green);
 }
 
 .sub-card p {
-    margin: 0 0 10px;
     font-size: 15px;
     line-height: 1.6;
 }
 
-.sub-card p:last-child {
-    margin-bottom: 0;
-}
-
-/* Alternating Gallery Rows */
-.gallery-item {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.gallery-item.reverse {
-    flex-direction: row-reverse;
-}
-
-.gallery-zoom-label {
-    flex-shrink: 0;
-    cursor: pointer;
-    line-height: 0;
-    transition: transform 0.1s ease;
-}
-
-.gallery-zoom-label:hover {
-    transform: scale(1.03);
-}
-
-.gallery-img {
-    width: 190px;
-    height: 190px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-    background-color: #1f1f23;
-    border: 2px solid #000000;
-    border-radius: 6px;
-}
-
-.gallery-desc {
-    flex: 1;
-}
-
-/* Favorites Sub-Page Tabs (Pure CSS) */
-.favorites-box {
-    width: 100%;
-}
-
-.fav-tabs {
+/* Shared Tab Bar (Favorites & Gallery) */
+.tab-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 16px;
 }
 
-.fav-tab-btn {
+.tab-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
-    background-color: #3f3f46;
-    color: #ffffff;
-    border: 2px solid #000000;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: normal;
-    letter-spacing: 0.5px;
     cursor: pointer;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
-    transition: transform 0.1s ease;
-}
-
-.fav-tab-btn:active {
-    transform: translateY(2px);
 }
 
 .tab-icon {
@@ -584,20 +443,18 @@ body {
     image-rendering: pixelated;
 }
 
-/* Highlight Active Tab Button */
-#fav-games:checked ~ .fav-tabs label[for="fav-games"],
-#fav-music:checked ~ .fav-tabs label[for="fav-music"],
-#fav-food:checked ~ .fav-tabs label[for="fav-food"] {
-    background-color: #3b8526;
+#fav-games:checked ~ .tab-bar label[for="fav-games"],
+#fav-music:checked ~ .tab-bar label[for="fav-music"],
+#fav-food:checked ~ .tab-bar label[for="fav-food"],
+#gal-personal:checked ~ .tab-bar label[for="gal-personal"],
+#gal-school:checked ~ .tab-bar label[for="gal-school"] {
+    background-color: var(--btn-green);
 }
 
-/* Inner Sub-Page Panel */
+/* Favorites Panels */
 .fav-page {
     display: none;
     padding: 18px 20px;
-    background-color: #3f3f46;
-    border: 2px solid #000000;
-    border-radius: 6px;
 }
 
 .subpage-header {
@@ -621,11 +478,8 @@ body {
     font-weight: normal;
     letter-spacing: 0.5px;
     color: #ffffff;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
 }
 
-/* 2-column grid for longer lists inside Favourite pages */
 .fav-page ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -640,6 +494,45 @@ body {
 #fav-music:checked ~ .fav-pages .page-music,
 #fav-food:checked ~ .fav-pages .page-food {
     display: block;
+}
+
+/* Gallery Panels & Alternating Rows */
+.gallery-page {
+    display: none;
+}
+
+#gal-personal:checked ~ .gallery-pages .page-personal,
+#gal-school:checked ~ .gallery-pages .page-school {
+    display: block;
+}
+
+.gallery-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.gallery-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.gallery-zoom-label {
+    flex-shrink: 0;
+}
+
+.gallery-img {
+    width: 190px;
+    height: 190px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    background-color: #1f1f23;
+    border: 2px solid #000000;
+    border-radius: 6px;
+}
+
+.gallery-desc {
+    flex: 1;
 }
 
 /* Connect Form & Social Row */
@@ -663,15 +556,13 @@ body {
 .form-group label {
     font-size: 14px;
     letter-spacing: 0.5px;
-    color: #55ff55;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
+    color: var(--accent-green);
 }
 
 .form-input {
     width: 100%;
     padding: 10px 12px;
-    background-color: #27272a;
+    background-color: var(--bg-input);
     color: #ffffff;
     border: 2px solid #000000;
     border-radius: 6px;
@@ -680,6 +571,7 @@ body {
     letter-spacing: 0.5px;
     outline: none;
     resize: vertical;
+    -webkit-text-stroke: 0;
 }
 
 .form-input::placeholder {
@@ -687,13 +579,13 @@ body {
 }
 
 .form-input:focus {
-    border-color: #55ff55;
+    border-color: var(--accent-green);
 }
 
 .send-btn {
     align-self: flex-start;
     padding: 10px 18px;
-    background-color: #3b8526;
+    background-color: var(--btn-green);
     color: #ffffff;
     border: 2px solid #000000;
     border-radius: 6px;
@@ -702,17 +594,10 @@ body {
     font-weight: normal;
     letter-spacing: 0.5px;
     cursor: pointer;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
-    transition: transform 0.1s ease;
 }
 
 .send-btn:hover {
     transform: scale(1.03);
-}
-
-.send-btn:active {
-    transform: translateY(2px);
 }
 
 .social-row {
@@ -729,7 +614,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 10px 12px;
-    background-color: #555555;
+    background-color: var(--bg-box);
     color: #ffffff;
     border: 2px solid #000000;
     border-radius: 6px;
@@ -737,18 +622,11 @@ body {
     letter-spacing: 0.5px;
     text-align: center;
     text-decoration: none;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
-    transition: transform 0.1s ease, background-color 0.1s ease;
 }
 
 .section-box .social-btn:hover {
-    background-color: #3b8526;
+    background-color: var(--btn-green);
     text-decoration: none;
-}
-
-.section-box .social-btn:active {
-    transform: translateY(2px);
 }
 
 /* Pure CSS Image Lightbox Overlay */
@@ -777,9 +655,6 @@ body {
     max-width: 90vw;
     max-height: 90vh;
     padding: 16px;
-    background-color: #555555;
-    border: 2px solid #000000;
-    border-radius: 8px;
 }
 
 .lightbox-header {
@@ -794,9 +669,7 @@ body {
     display: none;
     font-size: 16px;
     letter-spacing: 0.5px;
-    color: #55ff55;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
+    color: var(--accent-green);
 }
 
 .lb-back-btn {
@@ -805,28 +678,14 @@ body {
     justify-content: center;
     padding: 5px;
     margin-left: auto;
-    background-color: #3f3f46;
-    border: 2px solid #000000;
-    border-radius: 6px;
     cursor: pointer;
     line-height: 0;
     flex-shrink: 0;
-    transition: transform 0.1s ease;
 }
 
 .lb-back-btn img {
     width: 22px;
     height: 22px;
-    object-fit: contain;
-    image-rendering: pixelated;
-}
-
-.lb-back-btn:hover {
-    transform: scale(1.06);
-}
-
-.lb-back-btn:active {
-    transform: translateY(2px);
 }
 
 .lightbox-img {
@@ -841,12 +700,14 @@ body {
     border-radius: 6px;
 }
 
-/* Open Lightbox & Match Selected Image */
 #lb-mc:checked ~ .lightbox-overlay,
 #lb-real:checked ~ .lightbox-overlay,
 #lb-ciit:checked ~ .lightbox-overlay,
 #lb-game:checked ~ .lightbox-overlay,
-#lb-mlbb:checked ~ .lightbox-overlay {
+#lb-mlbb:checked ~ .lightbox-overlay,
+#lb-ir001:checked ~ .lightbox-overlay,
+#lb-cs001:checked ~ .lightbox-overlay,
+#lb-ntp001:checked ~ .lightbox-overlay {
     display: flex;
 }
 
@@ -854,7 +715,10 @@ body {
 #lb-real:checked ~ .lightbox-overlay .lb-real,
 #lb-ciit:checked ~ .lightbox-overlay .lb-ciit,
 #lb-game:checked ~ .lightbox-overlay .lb-game,
-#lb-mlbb:checked ~ .lightbox-overlay .lb-mlbb {
+#lb-mlbb:checked ~ .lightbox-overlay .lb-mlbb,
+#lb-ir001:checked ~ .lightbox-overlay .lb-ir001,
+#lb-cs001:checked ~ .lightbox-overlay .lb-cs001,
+#lb-ntp001:checked ~ .lightbox-overlay .lb-ntp001 {
     display: block;
 }
 
@@ -875,16 +739,7 @@ body {
         font-size: 13px;
     }
 
-    #home,
-    #about,
-    #strengths,
-    #education,
-    #values,
-    #vision,
-    #achievements,
-    #favorites,
-    #gallery,
-    #connect {
+    .main-container [id] {
         scroll-margin-top: 72px;
     }
 
@@ -892,8 +747,7 @@ body {
     .details-box,
     .player-info-box,
     .info-box,
-    .section-box,
-    .favorites-box {
+    .section-box {
         padding: 16px;
     }
 
