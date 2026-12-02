@@ -36,12 +36,30 @@ body {
     padding: 24px;
     font-family: 'Minecraft', sans-serif;
     color: #e4e4e7;
-    -webkit-text-stroke: 2px #000000;
-    paint-order: stroke fill;
 }
 
 .hidden-checkbox {
     display: none;
+}
+
+/* Explicit Pixel Outline on Text Elements */
+.nav-btn,
+.tab-btn,
+.pic-box .tagline,
+.details-box p,
+.section-box p,
+.stat-row,
+.info-box li,
+.section-box li,
+.fav-page li,
+.sub-card h3,
+.fav-page h3,
+.form-group label,
+.send-btn,
+.section-box .social-btn,
+.lb-title {
+    -webkit-text-stroke: 2px #000000;
+    paint-order: stroke fill;
 }
 
 /* Fullscreen Sky Background (Day + Preloaded Night Layer) */
@@ -260,14 +278,25 @@ body {
 }
 
 .pic-zoom-label,
-.gallery-zoom-label {
+.gallery-zoom-label,
+.map-zoom-label {
     cursor: pointer;
     line-height: 0;
     transition: transform 0.1s ease;
 }
 
-.pic-zoom-label:hover { transform: scale(1.02); }
-.gallery-zoom-label:hover { transform: scale(1.03); }
+.map-zoom-label {
+    display: block;
+}
+
+.pic-zoom-label:hover,
+.map-zoom-label:hover {
+    transform: scale(1.02);
+}
+
+.gallery-zoom-label:hover {
+    transform: scale(1.03);
+}
 
 .profile-pic {
     width: 280px;
@@ -275,6 +304,15 @@ body {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     background-color: var(--bg-box);
+    border: 2px solid #000000;
+    border-radius: 6px;
+}
+
+.map-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #1f1f23;
     border: 2px solid #000000;
     border-radius: 6px;
 }
@@ -313,6 +351,7 @@ body {
     letter-spacing: 1px;
     color: #ffffff;
     -webkit-text-stroke: 3px #000000;
+    paint-order: stroke fill;
 }
 
 .details-box p,
@@ -377,6 +416,7 @@ body {
     letter-spacing: 0.5px;
     color: #ffffff;
     -webkit-text-stroke: 2.5px #000000;
+    paint-order: stroke fill;
 }
 
 .info-box ul,
@@ -571,7 +611,6 @@ body {
     letter-spacing: 0.5px;
     outline: none;
     resize: vertical;
-    -webkit-text-stroke: 0;
 }
 
 .form-input::placeholder {
@@ -702,6 +741,7 @@ body {
 
 #lb-mc:checked ~ .lightbox-overlay,
 #lb-real:checked ~ .lightbox-overlay,
+#lb-map:checked ~ .lightbox-overlay,
 #lb-ciit:checked ~ .lightbox-overlay,
 #lb-game:checked ~ .lightbox-overlay,
 #lb-mlbb:checked ~ .lightbox-overlay,
@@ -713,6 +753,7 @@ body {
 
 #lb-mc:checked ~ .lightbox-overlay .lb-mc,
 #lb-real:checked ~ .lightbox-overlay .lb-real,
+#lb-map:checked ~ .lightbox-overlay .lb-map,
 #lb-ciit:checked ~ .lightbox-overlay .lb-ciit,
 #lb-game:checked ~ .lightbox-overlay .lb-game,
 #lb-mlbb:checked ~ .lightbox-overlay .lb-mlbb,
