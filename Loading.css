@@ -40,7 +40,7 @@ body {
     box-shadow: none;
     color: #e4e4e7;
     text-align: center;
-    animation: fadeOutLoader 0.6s ease 3s forwards;
+    animation: fadeOutLoader 0.25s ease 0.7s forwards;
 }
 
 @keyframes fadeOutLoader {
@@ -81,7 +81,7 @@ body {
     height: 100%;
     background-color: #3b8526;
     border-radius: 3px;
-    animation: fillProgress 3s linear forwards;
+    animation: fillProgress 0.7s linear forwards;
 }
 
 @keyframes fillProgress {
@@ -107,7 +107,7 @@ body {
     box-shadow: none;
     cursor: pointer;
     transition: background-color 0.2s ease, transform 0.1s ease;
-    animation: showStartBtn 0.6s ease 3.6s forwards;
+    animation: showStartBtn 0.25s ease 0.75s forwards;
 }
 
 @keyframes showStartBtn {
